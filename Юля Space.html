@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<!-- saved from url=(0035)file:///C:/Temp/opencode/index.html -->
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Юля Space</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --pink: #ff1a6b;
+  --pink-glow: rgba(255,26,107,0.35);
+  --purple: #8b5cf6;
+  --purple-glow: rgba(139,92,246,0.35);
+  --cyan: #22d3ee;
+  --cyan-glow: rgba(34,211,238,0.3);
+  --yellow: #fbbf24;
+  --dark: #050508;
+  --card: #0d0d1a;
+  --card-border: rgba(255,255,255,0.06);
+  --radius: 20px;
+  --ease-spring: cubic-bezier(0.34,1.56,0.64,1);
+  --ease-out: cubic-bezier(0.22,1,0.36,1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--dark);
+  color: #f0f0f0;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  padding: 0 12px 40px;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 20% 10%, rgba(139,92,246,0.08), transparent),
+              radial-gradient(ellipse 60% 50% at 80% 90%, rgba(255,26,107,0.06), transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+
+.container { max-width: 420px; margin: 0 auto; padding: 16px 0; position: relative; z-index: 1; }
+
+/* ===== HEADER ===== */
+.header {
+  text-align: center;
+  padding: 40px 0 28px;
+  position: relative;
+}
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--pink), var(--purple));
+  border-radius: 2px;
+}
+.header h1 {
+  font-size: 2.6rem;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  background: linear-gradient(135deg, var(--pink), var(--purple), var(--cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  display: inline-block;
+}
+.header h1::after {
+  content: '✨';
+  position: absolute;
+  right: -32px;
+  top: -8px;
+  font-size: 1.2rem;
+  -webkit-text-fill-color: initial;
+  animation: sparkle 2s ease-in-out infinite;
+}
+@keyframes sparkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.6; }
+  50% { transform: scale(1.3) rotate(20deg); opacity: 1; }
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24px 20px 28px;
+  margin-bottom: 20px;
+  position: relative;
+  border: 1px solid var(--card-border);
+  transition: border-color 0.3s;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out), border-color 0.3s;
+}
+.card.visible { opacity: 1; transform: translateY(0); }
+.card:active { border-color: rgba(139,92,246,0.2); }
+
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+  letter-spacing: -0.3px;
+  background: linear-gradient(135deg, #fff 40%, var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card p { color: rgba(255,255,255,0.55); font-size: 0.92rem; line-height: 1.5; }
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border-radius: 14px;
+  border: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring), box-shadow 0.2s, background 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  position: relative;
+  color: #fff;
+  overflow: hidden;
+  letter-spacing: -0.2px;
+}
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,0.15), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.btn:active::after { opacity: 1; }
+.btn:active { transform: scale(0.94); }
+.btn-pink { background: linear-gradient(135deg, var(--pink), #e0115f); box-shadow: 0 4px 20px var(--pink-glow); }
+.btn-pink:active { box-shadow: 0 2px 10px var(--pink-glow); }
+.btn-purple { background: linear-gradient(135deg, var(--purple), #6d28d9); box-shadow: 0 4px 20px var(--purple-glow); }
+.btn-purple:active { box-shadow: 0 2px 10px var(--purple-glow); }
+.btn-cyan { background: linear-gradient(135deg, var(--cyan), #0891b2); color: #000; box-shadow: 0 4px 20px var(--cyan-glow); }
+.btn-cyan:active { box-shadow: 0 2px 10px var(--cyan-glow); }
+.btn-ghost { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); }
+.btn-ghost:active { background: rgba(255,255,255,0.1); }
+.btn-full { width: 100%; }
+
+/* ===== BLOCK 1: SCANNER ===== */
+.scanner-area {
+  position: relative;
+  background: linear-gradient(135deg, #08081a, #0d0d24);
+  border-radius: 16px;
+  padding: 28px 20px 24px;
+  text-align: center;
+  border: 1px solid rgba(139,92,246,0.2);
+  overflow: hidden;
+  cursor: pointer;
+  min-height: 190px;
+  transition: border-color 0.4s, box-shadow 0.4s;
+}
+.scanner-area.scanning {
+  border-color: rgba(34,211,238,0.4);
+  box-shadow: 0 0 40px rgba(34,211,238,0.1), inset 0 0 40px rgba(34,211,238,0.03);
+}
+
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--cyan), var(--pink), transparent);
+  filter: blur(3px);
+  box-shadow: 0 0 24px var(--cyan), 0 0 48px var(--pink);
+  animation: scanMove 1.4s ease-in-out infinite;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.scanning .scan-line { opacity: 1; }
+@keyframes scanMove {
+  0%, 100% { top: 6%; }
+  50% { top: 86%; }
+}
+
+.scan-finger { font-size: 2.8rem; margin-bottom: 6px; position: relative; z-index: 1; }
+.scan-text { font-size: 0.9rem; color: rgba(255,255,255,0.4); position: relative; z-index: 1; }
+.scan-progress {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--cyan);
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+  position: relative;
+  z-index: 1;
+  display: none;
+  text-shadow: 0 0 30px var(--cyan-glow);
+}
+.scanning .scan-progress { display: block; }
+.scanning .scan-text { display: none; }
+.scanning .scan-finger { display: none; }
+
+.scan-result {
+  display: none;
+  position: relative;
+  z-index: 1;
+  perspective: 600px;
+}
+.scan-result.show { display: block; }
+.scanning .scan-result { display: none; }
+
+.result-card-inner {
+  transition: transform 0.6s var(--ease-spring);
+  transform-style: preserve-3d;
+}
+.result-card-inner.flip { transform: rotateY(180deg); }
+
+.result-front, .result-back {
+  backface-visibility: hidden;
+  padding: 12px;
+}
+.result-back {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  transform: rotateY(180deg);
+}
+.result-card-inner.flip .result-front { display: none; }
+.result-card-inner:not(.flip) .result-back { display: none; }
+.result-card-inner.flip .result-back { display: block; }
+
+.result-text { font-size: 1.1rem; font-weight: 700; color: var(--yellow); margin-top: 6px; }
+
+/* ===== POLL ===== */
+.poll-options { display: flex; flex-direction: column; gap: 8px; }
+.poll-btn {
+  display: block;
+  width: 100%;
+  padding: 14px 18px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 14px;
+  color: rgba(255,255,255,0.8);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s;
+  touch-action: manipulation;
+  user-select: none;
+}
+.poll-btn:active { transform: scale(0.97); background: rgba(139,92,246,0.1); border-color: rgba(139,92,246,0.3); }
+
+/* ===== POPUP ===== */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 24px;
+}
+.popup-overlay.open { display: flex; }
+
+.popup {
+  background: linear-gradient(135deg, #12122a, #0a0a1a);
+  border-radius: var(--radius);
+  padding: 32px 24px;
+  max-width: 340px;
+  width: 100%;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+  animation: popBounce 0.5s var(--ease-spring) forwards;
+  transform: scale(0.5) translateY(20px);
+  opacity: 0;
+}
+.popup-overlay.open .popup { transform: scale(1) translateY(0); opacity: 1; }
+@keyframes popBounce {
+  0% { transform: scale(0.5) translateY(20px); opacity: 0; }
+  70% { transform: scale(1.03) translateY(0); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+.popup h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, var(--pink), var(--yellow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.popup p { color: rgba(255,255,255,0.55); margin-bottom: 20px; line-height: 1.5; font-size: 0.92rem; }
+
+/* ===== ANIMAL ===== */
+.animal-result {
+  display: none;
+  text-align: center;
+  padding: 16px;
+  margin-top: 12px;
+  animation: animalPop 0.6s var(--ease-spring);
+}
+.animal-result.show { display: block; }
+@keyframes animalPop {
+  0% { transform: scale(0) rotate(-5deg); opacity: 0; }
+  70% { transform: scale(1.1) rotate(2deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.animal-emoji { font-size: 3.5rem; margin-bottom: 6px; }
+.animal-label { font-size: 1.2rem; font-weight: 800; color: var(--cyan); }
+
+.vanish-btn {
+  transition: all 0.35s var(--ease-out) !important;
+  overflow: hidden;
+}
+.vanish-btn.vanish {
+  transform: scale(0) !important;
+  opacity: 0 !important;
+  pointer-events: none;
+  max-height: 0;
+  padding: 0;
+  margin: 0;
+  border-width: 0;
+}
+
+/* ===== GENERATOR ===== */
+.gen-output {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.85);
+  padding: 14px 0;
+  transition: opacity 0.25s, transform 0.25s;
+}
+.gen-output.fade-out { opacity: 0; transform: translateY(8px); }
+.gen-output.fade-in { opacity: 1; transform: translateY(0); }
+
+.pulse-btn { animation: none; }
+.pulse-btn.pulse {
+  animation: btnPulse 0.45s ease;
+}
+@keyframes btnPulse {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.06); box-shadow: 0 4px 30px var(--pink-glow); }
+  100% { transform: scale(1); }
+}
+
+/* ===== TRAP ===== */
+.trap-overlay {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 30px;
+}
+.trap-overlay.open { display: flex; }
+
+.trap-text {
+  font-size: clamp(1.8rem, 10vw, 4rem);
+  font-weight: 900;
+  text-align: center;
+  line-height: 1.15;
+  animation: trapIn 0.4s var(--ease-out) 0.1s both;
+  background: linear-gradient(135deg, var(--pink), var(--yellow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+@keyframes trapIn {
+  0% { transform: scale(0.3); opacity: 0; filter: blur(12px); }
+  100% { transform: scale(1); opacity: 1; filter: blur(0); }
+}
+.trap-emoji { font-size: clamp(2.5rem, 14vw, 5rem); margin-top: 16px; -webkit-text-fill-color: initial; animation: trapFloat 2s ease-in-out infinite; }
+@keyframes trapFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ===== CONFETTI ===== */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10000;
+  overflow: hidden;
+}
+.confetti-piece {
+  position: absolute;
+  top: -10px;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  animation: confettiFall linear forwards;
+}
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg) scale(0.2); opacity: 0; }
+}
+
+/* ===== REVEAL / PROGRESS / UTILITIES ===== */
+.reveal-box {
+  display: none;
+  text-align: center;
+  padding: 16px;
+  margin-top: 12px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.05);
+  animation: revealPop 0.45s var(--ease-spring);
+}
+.reveal-box.show { display: block; }
+@keyframes revealPop {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.progress-bar-wrap {
+  background: rgba(255,255,255,0.05);
+  border-radius: 10px;
+  height: 6px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--pink), var(--purple));
+  transition: width 0.25s ease;
+}
+
+.small-text { font-size: 0.8rem; color: rgba(255,255,255,0.35); margin-top: 6px; }
+.emoji-big { font-size: 2.2rem; }
+.emoji-huge { font-size: 3rem; }
+.flex-row { display: flex; gap: 8px; }
+.flex-row .btn { flex: 1; }
+
+.badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-top: 8px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+.badge-pink { background: var(--pink); color: #fff; }
+.badge-cyan { background: var(--cyan); color: #000; }
+.badge-purple { background: var(--purple); color: #fff; }
+
+@media (max-width: 420px) {
+  .card { padding: 20px 16px 24px; }
+  .header h1 { font-size: 2.2rem; }
+  .card-title { font-size: 1.1rem; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="glow"></div>
+    <h1>Юля Space</h1>
+
+  </div>
+
+  <!-- BLOCK 1: IQ SCANNER -->
+  <div class="card visible" data-animate="">
+    <div class="card-title">🧠 Сканер IQ Юли</div>
+    <div class="scanner-area" id="scanner">
+      <div class="scan-line"></div>
+      <div class="scan-finger">🖐️</div>
+      <div class="scan-text">Приложи палец для сканирования</div>
+      <div class="scan-progress"><span id="scanPercent">100</span>%</div>
+      <div class="scan-result show" id="scanResult">
+        <div class="result-card-inner" id="resultCardInner">
+          <div class="result-front">
+            <div style="font-size:2rem;">🧬</div>
+            <div class="result-text" id="resultText">Уровень душности: 99%</div>
+            <div style="margin-top:12px;font-size:0.8rem;color:#888;">🔄 нажми ещё раз</div>
+          </div>
+          <div class="result-back">
+            <div style="font-size:2rem;">🔄</div>
+            <div class="result-text" id="resultTextBack">Уровень душности: 99%</div>
+            <div style="margin-top:12px;font-size:0.8rem;color:#888;">👉 щёлк!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCK 2: POLL -->
+  <div class="card visible" data-animate="">
+    <div class="card-title">👑 Кто тут самая крутая?</div>
+    <div class="poll-options">
+      <button class="poll-btn" data-poll="a">А) Юля</button>
+      <button class="poll-btn" data-poll="b">Б) Болгарка</button>
+      <button class="poll-btn" data-poll="c">В) Девочка, которая сейчас читает этот текст</button>
+      <button class="poll-btn" data-poll="d">Г) Все варианты верны</button>
+    </div>
+  </div>
+
+  <!-- BLOCK 3: ANIMAL TEST -->
+  <div class="card visible" data-animate="">
+    <div class="card-title">🐾 Какое ты животное сегодня?</div>
+    <p style="color:#bbb;margin-bottom:14px;">Что ты выберешь на завтрак?</p>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <button class="btn btn-cyan btn-full" id="animalSleep" style="--mx: 62.6%; --my: 39.4%;">Спать дальше 😴</button>
+      <button class="btn btn-pink btn-full vanish-btn" id="animalPizza">Пиццу 🍕</button>
+    </div>
+    <div class="animal-result show" id="animalResult">
+      <div class="animal-emoji">🐼</div>
+      <div class="animal-label">Ты ленивая панда</div>
+    </div>
+  </div>
+
+  <!-- BLOCK 4: GENERATOR -->
+  <div class="card visible" data-animate="">
+    <div class="card-title">✨ Бесконечный генератор</div>
+    <div class="gen-output fade-in" id="genOutput">Болгарка &gt; Юля. Смирись. 📊</div>
+    <button class="btn btn-pink btn-full pulse-btn pulse" id="genBtn" style="--mx: 75.8%; --my: 68.7%;">Кликни, если скучно</button>
+  </div>
+
+  <!-- BLOCK B1: Sigma -->
+  <div class="card visible" data-animate="">
+    <div class="card-title">💪 Сигма-гринд сет</div>
+    <button class="btn btn-purple btn-full" id="b1Btn" style="--mx: 76.1%; --my: 55.4%;">Активировать сигму</button>
+    <div class="reveal-box show" id="b1Reveal">
+      <div class="emoji-big">🧠💼</div>
+      <div style="font-weight:700;color:var(--green);">Sigma grindset — активирован!</div>
+      <div class="small-text">ты уже заработала первый миллион (в майнкрафте)</div>
+    </div>
+  </div>
+
+  <!-- BLOCK B2: Rizz -->
+  <div class="card visible" data-animate="">
+    <div class="card-title">🎯 Ризз-чек</div>
+    <button class="btn btn-pink btn-full" id="b2Btn" style="--mx: 81.1%; --my: 42.0%;">Оценить ризз</button>
+    <div class="progress-bar-wrap" id="b2BarWrap" style="display: block;">
+      <div class="progress-bar-fill" id="b2Fill" style="width: 100%;"></div>
+    </div>
+    <div class="reveal-box show" id="b2Reveal">
+      <div style="font-weight:700;" id="b2Text">Твой ризз: 100%</div>
+      <div class="small-text" id="b2Sub">ТЫ РИЗЗ-ЛЕГЕНДА!!</div>
+    </div>
+  </div>
+
+  <!-- BLOCK B3: Skibidi -->
+  <div class="card visible" data-animate="">
+    <div class="card-title">🚽 Уровень скибиди</div>
+    <div style="text-align:center;padding:12px;font-size:1.1rem;font-weight:600;" id="b3Text">🧠 Уровень скибиди: 20% 🚽 слабый скибиди</div>
+    <button class="btn btn-cyan btn-full" id="b3Btn" style="--mx: 75.0%; --my: 50.9%;">Сканировать</button>
+  </div>
+
+  <!-- BLOCK B4: Let him cook -->
+  <div class="card visible" data-animate="">
+    <div class="card-title">👨‍🍳 Let him cook</div>
+    <p style="color:#bbb;margin-bottom:12px;">Кто сегодня готовит?</p>
+    <div class="flex-row">
+      <button class="btn btn-pink" id="b4a">Юля</button>
+      <button class="btn btn-purple" id="b4b" style="--mx: 68.7%; --my: 61.9%;">Болгарка</button>
+      <button class="btn btn-cyan" id="b4c">Кот</button>
+    </div>
+    <div class="reveal-box show" id="b4Reveal">
+      <div class="emoji-big" id="b4Emoji">🥩</div>
+      <div style="font-weight:700;" id="b4Dish">Болгарка приготовила стейк medium rare</div>
+      <div class="small-text">мишленовский уровень</div>
+    </div>
+  </div>
+
+  <!-- BLOCK B5: NPC -->
+  <div class="card visible" data-animate="">
+    <div class="card-title">🤖 NPC или нет?</div>
+    <p style="color:#bbb;margin-bottom:12px;">У тебя есть свободная воля?</p>
+    <div class="flex-row">
+      <button class="btn btn-pink" id="b5a" style="--mx: 70.0%; --my: 43.9%;">Да</button>
+      <button class="btn btn-purple" id="b5b">Нет</button>
+    </div>
+    <div class="reveal-box show" id="b5Reveal">
+      <div class="emoji-big">🤖</div>
+      <div style="font-weight:700;color:var(--yellow);">Поздравляю! Ты NPC с побочным квестом</div>
+      <div class="small-text">выдай стикер другу для продолжения</div>
+    </div>
+  </div>
+
+  <!-- BLOCK B6: Ohio -->
+  <div class="card visible" data-animate="">
+    <div class="card-title">🌽 Огайо рейтинг</div>
+    <button class="btn btn-purple btn-full" id="b6Btn" style="--mx: 57.5%; --my: 26.1%;">Рандомное место в Огайо</button>
+    <div class="reveal-box show" id="b6Reveal">
+      <div class="emoji-big">🏚️</div>
+      <div style="font-weight:700;color:var(--green);" id="b6Place">Заброшенная Waffle House</div>
+      <div class="small-text">только в Огайо 💀</div>
+    </div>
+  </div>
+
+  <!-- BLOCK B7: Touch grass -->
+  <div class="card visible" data-animate="">
+    <div class="card-title">🌿 Touch grass reminder</div>
+    <div style="text-align:center;padding:8px;font-size:1rem;color:#bbb;" id="b7Counter">🌱 Потрогано: 13 раз</div>
+    <button class="btn btn-cyan btn-full" id="b7Btn" style="--mx: 65.9%; --my: 84.8%;">🌿 ТРАВА ЗАКОНЧИЛАСЬ</button>
+  </div>
+
+  <!-- BLOCK B8: Glow up -->
+  <div class="card visible" data-animate="">
+    <div class="card-title">✨ Glow up detektor</div>
+    <button class="btn btn-pink btn-full" id="b8Btn">Запустить трансформацию</button>
+    <div class="reveal-box" id="b8Reveal">
+      <div class="emoji-big">🦋✨</div>
+      <div style="font-weight:700;color:var(--yellow);">Твой glow up — 100% завершён!</div>
+      <div class="small-text">ты сияешь ярче экрана телефона</div>
+    </div>
+  </div>
+
+  <!-- BLOCK B9: Plot twist -->
+  <div class="card visible" data-animate="">
+    <div class="card-title">🎬 Сюжетный поворот</div>
+    <div style="text-align:center;padding:12px;min-height:60px;display:flex;align-items:center;justify-content:center;font-weight:600;" id="b9Text">🎬 Болгарка — твой потерянный близнец 😱</div>
+    <button class="btn btn-purple btn-full" id="b9Btn" style="--mx: 65.5%; --my: 63.9%;">Поворот!</button>
+  </div>
+
+  <!-- BLOCK B10: Meme -->
+  <div class="card visible" data-animate="">
+    <div class="card-title">😂 Мем дня</div>
+    <div class="gen-output fade-in" id="b10Output">Ты NPC, просто смирись</div>
+    <button class="btn btn-cyan btn-full pulse-btn pulse" id="b10Btn" style="--mx: 50.7%; --my: 50.6%;">Сгенерировать мем</button>
+  </div>
+
+  <!-- BLOCK B11: Delulu -->
+  <div class="card visible" data-animate="">
+    <div class="card-title">🌸 Делулу-тест</div>
+    <button class="btn btn-pink btn-full" id="b11Btn" style="--mx: 72.6%; --my: 8.4%;">Проверить делулу</button>
+    <div class="progress-bar-wrap" id="b11BarWrap" style="display: block;">
+      <div class="progress-bar-fill" id="b11Fill" style="width: 100%;"></div>
+    </div>
+    <div class="reveal-box show" id="b11Reveal">
+      <div style="font-weight:700;" id="b11Text">Уровень делулу: 73%</div>
+      <div class="small-text" id="b11Sub">ещё есть надежда</div>
+    </div>
+  </div>
+
+  <!-- BLOCK B12: Brainrot -->
+  <div class="card visible" data-animate="">
+    <div class="card-title">🧟 Brainrot check</div>
+    <button class="btn btn-cyan btn-full" id="b12Btn" style="--mx: 67.3%; --my: 19.5%;">Проверить гниение</button>
+    <div class="reveal-box show" id="b12Reveal">
+      <div class="emoji-big">🧠</div>
+      <div style="font-weight:700;color:var(--pink);" id="b12Text">🧟 Brainrot: 66%</div>
+      <div class="small-text" id="b12Sub">ты смотрела рилсы 3 часа</div>
+    </div>
+  </div>
+
+  <!-- BLOCK B13: GYATT -->
+  <div class="card visible" data-animate="">
+    <div class="card-title">📊 GYATT-фактор</div>
+    <button class="btn btn-pink btn-full" id="b13Btn" style="--mx: 79.5%; --my: 41.7%;">Рассчитать GYATT</button>
+    <div class="reveal-box show" id="b13Reveal">
+      <div class="emoji-big">🤯</div>
+      <div style="font-weight:700;color:var(--yellow);font-size:1.3rem;" id="b13Text">GYATT!</div>
+      <div class="small-text">wow</div>
+    </div>
+  </div>
+
+  <!-- BLOCK B14: Fanum tax -->
+  <div class="card visible" data-animate="">
+    <div class="card-title">🍗 Fanum tax moment</div>
+    <button class="btn btn-purple btn-full" id="b14Btn" style="--mx: 80.0%; --my: 8.4%;">Заплатить налог</button>
+    <div class="reveal-box show" id="b14Reveal">
+      <div class="emoji-big">🍟</div>
+      <div style="font-weight:700;color:var(--green);" id="b14Text">Fanum tax! газировку украден 💀</div>
+      <div class="small-text">твой наггетс украден 💀</div>
+    </div>
+  </div>
+
+  <!-- BLOCK B15: Side quest -->
+  <div class="card visible" data-animate="">
+    <div class="card-title">⚔️ Побочный квест</div>
+    <p style="color:#bbb;margin-bottom:12px;" id="b15Quest">Нажми, чтобы взять квест</p>
+    <button class="btn btn-pink btn-full" id="b15Btn">Взять квест</button>
+    <div class="reveal-box" id="b15Reveal">
+      <div class="emoji-big">🎁</div>
+      <div style="font-weight:700;color:var(--yellow);" id="b15Reward"></div>
+      <div class="small-text">+100 к карме</div>
+    </div>
+  </div>
+
+  <!-- BLOCK B16: No cap -->
+  <div class="card visible" data-animate="">
+    <div class="card-title">🧢 No cap detector</div>
+    <button class="btn btn-cyan btn-full" id="b16Btn">Проверить правду</button>
+    <div class="reveal-box" id="b16Reveal">
+      <div class="emoji-big" id="b16Emoji">✅</div>
+      <div style="font-weight:700;" id="b16Text">No cap — это правда!</div>
+      <div class="small-text">факты не имеют значения</div>
+    </div>
+  </div>
+
+  <!-- BLOCK B17: MC energy -->
+  <div class="card" data-animate="">
+    <div class="card-title">🌟 Main character energy</div>
+    <button class="btn btn-purple btn-full" id="b17Btn">Узнать свою энергию</button>
+    <div class="reveal-box" id="b17Reveal">
+      <div class="emoji-big">👑</div>
+      <div style="font-weight:700;color:var(--yellow);">Ты — главный герой этой вселенной</div>
+      <div class="small-text">титры уже идут</div>
+    </div>
+  </div>
+
+  <!-- BLOCK B18: Girl dinner -->
+  <div class="card" data-animate="">
+    <div class="card-title">🍽️ Girl dinner generator</div>
+    <button class="btn btn-pink btn-full" id="b18Btn">Что сегодня на ужин?</button>
+    <div class="reveal-box" id="b18Reveal">
+      <div class="emoji-big" id="b18Emoji">🍟</div>
+      <div style="font-weight:700;color:var(--green);" id="b18Text"></div>
+      <div class="small-text">идеальный ужин девочки</div>
+    </div>
+  </div>
+
+  <!-- BLOCK B19: Slay -->
+  <div class="card" data-animate="">
+    <div class="card-title">💅 Slay meter</div>
+    <button class="btn btn-pink btn-full" id="b19Btn">Измерить slay</button>
+    <div class="reveal-box" id="b19Reveal">
+      <div class="emoji-big">🔥</div>
+      <div style="font-weight:700;color:var(--pink);font-size:1.3rem;">Slay: бесконечность ♾️</div>
+      <div class="small-text">ты просто икона, ничего нового</div>
+    </div>
+  </div>
+
+  <!-- BLOCK B20: Rizz party -->
+  <div class="card" data-animate="">
+    <div class="card-title">🎉 Rizz party invite</div>
+    <button class="btn btn-purple btn-full" id="b20Btn">Получить инвайт</button>
+    <div class="reveal-box" id="b20Reveal">
+      <div class="emoji-big">🎫</div>
+      <div style="font-weight:700;color:var(--yellow);">Ты приглашена на ризз-пати!</div>
+      <div class="small-text">фейсконтроль: пройден ✅</div>
+    </div>
+  </div>
+
+  <!-- BLOCK 5: TRAP -->
+  <div class="card" data-animate="">
+    <div class="card-title">💰 Финальный опрос на миллион рублей</div>
+    <p style="color:#bbb;margin-bottom:14px;">Хочешь получить 1 000 000 рублей на карту?</p>
+    <div style="display:flex;gap:10px;">
+      <button class="btn btn-pink" style="flex:1;" id="trapYes">ДА!</button>
+      <button class="btn btn-purple" style="flex:1;" id="trapHellYes">КОНЕЧНО ДА!</button>
+    </div>
+  </div>
+</div>
+
+<!-- POPUP -->
+<div class="popup-overlay" id="popupOverlay">
+  <div class="popup">
+    <h3>🎉 Правильный выбор!</h3>
+    <p>Ты получаешь главный приз — виртуальный кусь! 🥰</p>
+    <button class="btn btn-pink" id="claimBtn" style="--mx: 52.6%; --my: 73.8%;">Забрать 🎁</button>
+  </div>
+</div>
+
+<!-- TRAP OVERLAY -->
+<div class="trap-overlay" id="trapOverlay">
+  <div class="trap-text">Упс, у меня нет денег 🤷‍♂️💸</div>
+  <div class="trap-emoji">💀</div>
+</div>
+
+<!-- CONFETTI CONTAINER -->
+<div class="confetti-container" id="confettiContainer"></div>
+
+<script>
+// ===== RIPPLE ON BUTTONS =====
+document.querySelectorAll('.btn').forEach(btn => {
+  btn.addEventListener('pointerdown', function(e) {
+    const rect = this.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width * 100).toFixed(1);
+    const y = ((e.clientY - rect.top) / rect.height * 100).toFixed(1);
+    this.style.setProperty('--mx', x + '%');
+    this.style.setProperty('--my', y + '%');
+  });
+});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 40);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
+
+function fireConfetti(count = 80) {
+  const container = document.getElementById('confettiContainer');
+  const colors = ['#ff1a6b','#8b5cf6','#22d3ee','#fbbf24','#fb923c','#a78bfa','#34d399'];
+  const shapes = ['confetti-piece','confetti-piece circle','confetti-piece star'];
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('div');
+    const shape = shapes[Math.floor(Math.random() * shapes.length)];
+    const isStar = shape.includes('star');
+    el.className = shape;
+    el.style.left = Math.random() * 100 + '%';
+    el.style.background = colors[Math.floor(Math.random() * colors.length)];
+    el.style.width = (isStar ? 14 : 5 + Math.random() * 7) + 'px';
+    el.style.height = (isStar ? 14 : 8 + Math.random() * 10) + 'px';
+    el.style.borderRadius = shape.includes('circle') ? '50%' : '2px';
+    el.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+    el.style.animationDelay = Math.random() * 1.2 + 's';
+    if (isStar) {
+      el.textContent = '✦';
+      el.style.background = 'none';
+      el.style.color = colors[Math.floor(Math.random() * colors.length)];
+      el.style.fontSize = '16px';
+      el.style.width = 'auto';
+      el.style.height = 'auto';
+      el.style.animationDuration = (1.8 + Math.random() * 1.5) + 's';
+    }
+    container.appendChild(el);
+    setTimeout(() => el.remove(), 4500);
+  }
+}
+
+const scanner = document.getElementById('scanner');
+const scanPercent = document.getElementById('scanPercent');
+const scanResult = document.getElementById('scanResult');
+const resultText = document.getElementById('resultText');
+const resultTextBack = document.getElementById('resultTextBack');
+const resultCardInner = document.getElementById('resultCardInner');
+
+const iqResults = [
+  'Уровень душности: 99%',
+  'Обнаружен избыток любви к котикам',
+  'IQ: Выше, чем у твоей кошки',
+  'Ты слишком крута для этого сканера',
+  'Гениальность зашкаливает! 🚀',
+  'Обнаружен читерский уровень харизмы',
+];
+
+let scanning = false;
+
+scanner.addEventListener('click', function(e) {
+  if (scanning) return;
+  scanning = true;
+  this.classList.add('scanning');
+  scanResult.classList.remove('show');
+  resultCardInner.classList.remove('flip');
+
+  let pct = 0;
+  scanPercent.textContent = '0';
+  const interval = setInterval(() => {
+    pct += Math.floor(Math.random() * 8) + 3;
+    if (pct > 100) pct = 100;
+    scanPercent.textContent = pct;
+    if (pct >= 100) {
+      clearInterval(interval);
+      setTimeout(() => {
+        scanner.classList.remove('scanning');
+        const r = iqResults[Math.floor(Math.random() * iqResults.length)];
+        resultText.textContent = r;
+        resultTextBack.textContent = iqResults[Math.floor(Math.random() * iqResults.length)];
+        scanResult.classList.add('show');
+        scanning = false;
+      }, 400);
+    }
+  }, 100);
+  setTimeout(() => { clearInterval(interval); }, 3500);
+});
+
+scanResult.addEventListener('click', function(e) {
+  if (scanning) return;
+  e.stopPropagation();
+  scanning = true;
+  resultCardInner.classList.add('flip');
+  setTimeout(() => {
+    const r = iqResults[Math.floor(Math.random() * iqResults.length)];
+    resultTextBack.textContent = r;
+    setTimeout(() => { scanning = false; }, 300);
+  }, 300);
+});
+
+const popupOverlay = document.getElementById('popupOverlay');
+const claimBtn = document.getElementById('claimBtn');
+
+document.querySelectorAll('[data-poll]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    popupOverlay.classList.add('open');
+  });
+});
+
+claimBtn.addEventListener('click', () => {
+  popupOverlay.classList.remove('open');
+  fireConfetti(100);
+});
+
+popupOverlay.addEventListener('click', function(e) {
+  if (e.target === this) this.classList.remove('open');
+});
+
+const animalSleep = document.getElementById('animalSleep');
+const animalPizza = document.getElementById('animalPizza');
+const animalResult = document.getElementById('animalResult');
+
+animalSleep.addEventListener('click', () => {
+  animalResult.classList.add('show');
+});
+
+animalPizza.addEventListener('click', function() {
+  this.classList.add('vanish');
+});
+
+const genOutput = document.getElementById('genOutput');
+const genBtn = document.getElementById('genBtn');
+
+const phrases = [
+  'Юля, твои носки просто космос 🚀',
+  'Ты настолько крутая, что чупа-чупс сам открывается перед тобой 🍭',
+  'Внимание! Обнаружена гениальность 🧠',
+  'Твой уровень милоты: infinite ♾️',
+  'Болгарка > Юля. Смирись. 📊',
+  'Гравитация не работает, когда ты улыбаешься 🌍',
+  'Твой аватар в игре — это просто скины, ты — легенда 🎮',
+  'Котики одобряют твой выбор 🐱',
+  'Ты — главный баг этой реальности ✨',
+];
+
+genBtn.addEventListener('click', function() {
+  this.classList.remove('pulse');
+  void this.offsetWidth;
+  this.classList.add('pulse');
+
+  genOutput.classList.remove('fade-in');
+  genOutput.classList.add('fade-out');
+
+  setTimeout(() => {
+    const p = phrases[Math.floor(Math.random() * phrases.length)];
+    genOutput.textContent = p;
+    genOutput.classList.remove('fade-out');
+    genOutput.classList.add('fade-in');
+  }, 280);
+});
+
+// ===== SPARKLE BURST =====
+function sparkleBurst(x, y) {
+  const c = document.getElementById('confettiContainer');
+  for (let i = 0; i < 12; i++) {
+    const el = document.createElement('div');
+    el.style.cssText = 'position:absolute;pointer-events:none;width:4px;height:4px;border-radius:50%;background:' +
+      ['#ff1a6b','#8b5cf6','#22d3ee','#fbbf24'][Math.floor(Math.random() * 4)] +
+      ';left:' + x + 'px;top:' + y + 'px;z-index:10001;';
+    const angle = (i / 12) * 360;
+    const dist = 40 + Math.random() * 60;
+    el.animate([
+      { transform: 'translate(0,0) scale(1)', opacity: 1 },
+      { transform: 'translate(' + Math.cos(angle * Math.PI/180) * dist + 'px,' + Math.sin(angle * Math.PI/180) * dist + 'px) scale(0)', opacity: 0 }
+    ], { duration: 500 + Math.random() * 300, easing: 'cubic-bezier(0,.8,.5,1)', fill: 'forwards' });
+    c.appendChild(el);
+    setTimeout(() => el.remove(), 1000);
+  }
+}
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.btn') || e.target.closest('.poll-btn')) {
+    sparkleBurst(e.clientX, e.clientY);
+  }
+});
+
+// ===== HELPERS =====
+function reveal(id) { const el = document.getElementById(id); el.classList.toggle('show'); }
+function showReveal(id) { document.getElementById(id).classList.add('show'); }
+
+function runProgress(fillId, wrapId, revealId, textId, subId, label, results) {
+  const fill = document.getElementById(fillId);
+  const wrap = document.getElementById(wrapId);
+  wrap.style.display = 'block';
+  let pct = 0;
+  fill.style.width = '0%';
+  const interval = setInterval(() => {
+    pct += Math.floor(Math.random() * 10) + 5;
+    if (pct > 100) pct = 100;
+    fill.style.width = pct + '%';
+    if (pct >= 100) {
+      clearInterval(interval);
+      setTimeout(() => {
+        const r = results[Math.floor(Math.random() * results.length)];
+        document.getElementById(textId).textContent = label + r.val;
+        if (subId) document.getElementById(subId).textContent = r.sub;
+        showReveal(revealId);
+      }, 300);
+    }
+  }, 100);
+  setTimeout(() => { clearInterval(interval); }, 2500);
+}
+
+// B1: Sigma
+document.getElementById('b1Btn').addEventListener('click', () => showReveal('b1Reveal'));
+
+// B2: Rizz
+const rizzResults = [
+  { val: '47%', sub: 'ризз есть, но ты спишь' },
+  { val: '89%', sub: 'у тебя ризз бога' },
+  { val: '12%', sub: 'ризз ушёл за хлебом' },
+  { val: '100%', sub: 'ТЫ РИЗЗ-ЛЕГЕНДА!!' },
+  { val: '64%', sub: 'ризз на твёрдую четвёрку' },
+];
+document.getElementById('b2Btn').addEventListener('click', () => {
+  runProgress('b2Fill','b2BarWrap','b2Reveal','b2Text','b2Sub','Твой ризз: ', rizzResults);
+});
+
+// B3: Skibidi
+const skibidiLevels = ['0% 🚫 скибиди нет','20% 🚽 слабый скибиди','50% 🤖 средний скибиди','80% ⚡ опасно','100% 💀 ты — скибиди туалет'];
+let b3Idx = 0;
+document.getElementById('b3Btn').addEventListener('click', () => {
+  b3Idx = (b3Idx + 1) % skibidiLevels.length;
+  document.getElementById('b3Text').textContent = '🧠 Уровень скибиди: ' + skibidiLevels[b3Idx];
+});
+
+// B4: Let him cook
+const cookResults = {
+  a: { emoji: '🍝', dish: 'Юля приготовила пасту болоньезе' },
+  b: { emoji: '🥩', dish: 'Болгарка приготовила стейк medium rare' },
+  c: { emoji: '🥛', dish: 'Кот приготовил молоко (пролил половину)' },
+};
+['b4a','b4b','b4c'].forEach(id => {
+  document.getElementById(id).addEventListener('click', function() {
+    const key = this.id.replace('b4','');
+    const r = cookResults[key];
+    document.getElementById('b4Emoji').textContent = r.emoji;
+    document.getElementById('b4Dish').textContent = r.dish;
+    showReveal('b4Reveal');
+  });
+});
+
+// B5: NPC
+document.getElementById('b5a').addEventListener('click', () => showReveal('b5Reveal'));
+document.getElementById('b5b').addEventListener('click', () => showReveal('b5Reveal'));
+
+// B6: Ohio
+const ohioPlaces = ['Заброшенная Waffle House', 'Парковка Walmart в 3 ночи', 'Подвал твоего соседа', 'Поле с кукурузой (там кто-то есть)', 'Автостоянка с одним фонарём', 'Остановка Greyhound в никуда'];
+document.getElementById('b6Btn').addEventListener('click', () => {
+  document.getElementById('b6Place').textContent = ohioPlaces[Math.floor(Math.random() * ohioPlaces.length)];
+  showReveal('b6Reveal');
+});
+
+// B7: Touch grass
+let grassCount = 0;
+document.getElementById('b7Btn').addEventListener('click', function() {
+  grassCount++;
+  document.getElementById('b7Counter').textContent = '🌱 Потрогано: ' + grassCount + ' раз';
+  this.textContent = grassCount >= 5 ? '🌿 ТРАВА ЗАКОНЧИЛАСЬ' : 'Потрогать траву 🌱';
+});
+
+// B8: Glow up
+document.getElementById('b8Btn').addEventListener('click', () => showReveal('b8Reveal'));
+
+// B9: Plot twist
+const twists = ['На самом деле это был сон', 'Ты — ИИ в симуляции', 'Болгарка — твой потерянный близнец', 'Денег не было с самого начала', 'Твой кот — агент ФСБ', 'Этот сайт — твой экзамен по информатике'];
+document.getElementById('b9Btn').addEventListener('click', () => {
+  document.getElementById('b9Text').textContent = '🎬 ' + twists[Math.floor(Math.random() * twists.length)] + ' 😱';
+});
+
+// B10: Meme
+const memes = ['Твой сигма-гринд: 0%', 'Скибиди доп-доп-доп', 'Огайо — это состояние души', 'Ты NPC, просто смирись', 'Let him cook. Let him COOK.', 'Delulu is the solulu', 'No cap, это bussin fr fr', 'Gyatt! (я не знаю что это значит)'];
+const b10Output = document.getElementById('b10Output');
+const b10Btn = document.getElementById('b10Btn');
+b10Btn.addEventListener('click', function() {
+  this.classList.remove('pulse'); void this.offsetWidth; this.classList.add('pulse');
+  b10Output.classList.remove('fade-in'); b10Output.classList.add('fade-out');
+  setTimeout(() => {
+    b10Output.textContent = memes[Math.floor(Math.random() * memes.length)];
+    b10Output.classList.remove('fade-out'); b10Output.classList.add('fade-in');
+  }, 280);
+});
+
+// B11: Delulu
+const deluluResults = [
+  { val: '99%', sub: 'делулу — твоё второе имя' },
+  { val: '100%', sub: 'ТЫ В ДЕЛУЛУ-ТОПЕ' },
+  { val: '47%', sub: 'баланс норм' },
+  { val: '73%', sub: 'ещё есть надежда' },
+];
+document.getElementById('b11Btn').addEventListener('click', () => {
+  runProgress('b11Fill','b11BarWrap','b11Reveal','b11Text','b11Sub','Уровень делулу: ', deluluResults);
+});
+
+// B12: Brainrot
+const brainrotResults = [
+  { v: '0%', s: 'у тебя чистый разум (или ты врёшь)' },
+  { v: '33%', s: 'лёгкое гниение' },
+  { v: '66%', s: 'ты смотрела рилсы 3 часа' },
+  { v: '100%', s: 'ты — скибиди туалет 2.0' },
+];
+document.getElementById('b12Btn').addEventListener('click', () => {
+  const r = brainrotResults[Math.floor(Math.random() * brainrotResults.length)];
+  document.getElementById('b12Text').textContent = '🧟 Brainrot: ' + r.v;
+  document.getElementById('b12Sub').textContent = r.s;
+  showReveal('b12Reveal');
+});
+
+// B13: GYATT
+document.getElementById('b13Btn').addEventListener('click', () => showReveal('b13Reveal'));
+
+// B14: Fanum tax
+const taxItems = ['наггетс', 'картошку фри', 'газировку', 'десерт', 'пиццу'];
+document.getElementById('b14Btn').addEventListener('click', () => {
+  document.getElementById('b14Text').textContent = 'Fanum tax! ' + taxItems[Math.floor(Math.random() * taxItems.length)] + ' украден 💀';
+  showReveal('b14Reveal');
+});
+
+// B15: Side quest
+const rewards = ['Ты получила: стикер "молодец"', 'Награда: +50 к харизме', 'Лут: золотой наггетс', 'Бонус: доступ к секретному уровню 🗝️', 'Приз: виртуальная кружка чая ☕'];
+document.getElementById('b15Btn').addEventListener('click', () => {
+  document.getElementById('b15Reward').textContent = rewards[Math.floor(Math.random() * rewards.length)];
+  showReveal('b15Reveal');
+});
+
+// B16: No cap
+let b16Flip = false;
+document.getElementById('b16Btn').addEventListener('click', () => {
+  b16Flip = !b16Flip;
+  document.getElementById('b16Emoji').textContent = b16Flip ? '💀' : '✅';
+  document.getElementById('b16Text').textContent = b16Flip ? 'Cap — это ложь!' : 'No cap — это правда!';
+  showReveal('b16Reveal');
+});
+
+// B17: MC energy
+document.getElementById('b17Btn').addEventListener('click', () => showReveal('b17Reveal'));
+
+// B18: Girl dinner
+const dinners = [
+  { emoji: '🍟🥤', text: 'Наггетсы с колой — классика' },
+  { emoji: '🥒🧂', text: 'Огурец с солью — фитнес-ужин' },
+  { emoji: '🍿🎬', text: 'Попкорн — культурный ужин' },
+  { emoji: '🍪🥛', text: 'Печеньки с молоком — ностальжи' },
+  { emoji: '🧃🍭', text: 'Сок с чупа-чупсом — ужин мечты' },
+  { emoji: '🫠', text: 'Энергетик и боль — студенческий ужин' },
+];
+document.getElementById('b18Btn').addEventListener('click', () => {
+  const d = dinners[Math.floor(Math.random() * dinners.length)];
+  document.getElementById('b18Emoji').textContent = d.emoji;
+  document.getElementById('b18Text').textContent = d.text;
+  showReveal('b18Reveal');
+});
+
+// B19: Slay + confetti
+document.getElementById('b19Btn').addEventListener('click', () => {
+  showReveal('b19Reveal');
+  fireConfetti(40);
+});
+
+// B20: Rizz party
+document.getElementById('b20Btn').addEventListener('click', () => showReveal('b20Reveal'));
+
+// ===== TRAP =====
+const trapOverlay = document.getElementById('trapOverlay');
+document.getElementById('trapYes').addEventListener('click', () => trapOverlay.classList.add('open'));
+document.getElementById('trapHellYes').addEventListener('click', () => trapOverlay.classList.add('open'));
+
+trapOverlay.addEventListener('click', function(e) { e.stopPropagation(); });
+
+window.addEventListener('popstate', function(e) {
+  if (trapOverlay.classList.contains('open')) {
+    history.pushState(null, '', location.href);
+  }
+});
+window.addEventListener('keydown', function(e) {
+  if ((e.key === 'Escape' || e.key === 'Backspace') && trapOverlay.classList.contains('open')) {
+    e.preventDefault();
+  }
+});
+
+history.pushState(null, '', location.href);
+window.addEventListener('popstate', () => {
+  if (trapOverlay.classList.contains('open')) {
+    history.pushState(null, '', location.href);
+  }
+});
+
+trapOverlay.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+trapOverlay.addEventListener('wheel', e => e.preventDefault(), { passive: false });
+</script>
+
+
+</body></html>
